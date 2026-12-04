@@ -271,3 +271,10 @@ test("TRIAL_DAYS=0 turns the trial off", async () => {
   const w = world({ ...env, TRIAL_DAYS: "0" });
   assert.equal(await w.msg(7, "/start"), "pending");
 });
+
+test("owner's /plan previews the payment info customers see", async () => {
+  const w = world();
+  await w.msg(42, "/plan");
+  assert.equal(w.to(42).at(-1), "Та эзэмшигч тул хязгааргүй.\n\nХэрэглэгчдэд харагдах төлбөрийн мэдээлэл:\nБагцууд:\n• 10 хүртэл тоглогч – 50,000₮\n• Хязгааргүй тоглогч – 150,000₮\n\n" +
+    "Хаан банк 5023481646 (Шинэнбаяр)\nГүйлгээний утга: &lt;хэрэглэгчийн ID&gt;\nШилжүүлсэн дүнгээр багц тодорхойлогдоно. Төлбөр баталгаажмагц энд мэдэгдэл ирнэ.");
+});

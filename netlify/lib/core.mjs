@@ -796,7 +796,8 @@ export async function handleUpdate({ update, fetch, store, env, now = Date.now()
     const names = players.map((p) => p.name + (p.aliases.length ? ` (${p.aliases.join("/")})` : "")).sort();
     reply = names.length ? `Таны тоглогчид (${names.length}${ofLimit}):\n` + names.map((n) => "• " + n).join("\n") : "Тоглогч алга. Нэмэх: /add Нэр";
   } else if (cmd === "/plan") {
-    reply = owner ? "Та эзэмшигч тул хязгааргүй." : [
+    reply = owner ? ["Та эзэмшигч тул хязгааргүй.", "", "Хэрэглэгчдэд харагдах төлбөрийн мэдээлэл:",
+      "Багцууд:", ...priceLines(env), "", ...howToPay(env, "<хэрэглэгчийн ID>")].join("\n") : [
       `📦 Таны багц: ${planLabel(env, planOf(me))}${me?.expiresAt ? ` – ${fmtDate(me.expiresAt)} хүртэл` : ""}`,
       `Тоглогч: ${players.length}${ofLimit}`, "", "Багцууд:", ...priceLines(env), "",
       "Сунгах эсвэл багцаа солих бол:", ...howToPay(env, chatId),
