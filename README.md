@@ -108,7 +108,7 @@ Environment variables:
 | `PRICE_UNLIMITED` | `150,000₮` | Price of the unlimited plan. Default `150,000₮` |
 | `BASIC_PLAYER_LIMIT` | `10` | Players allowed on the trial and basic plan. Default `10` |
 | `TRIAL_DAYS` | `7` | Length of the free trial. `0` turns it off. Default `7` |
-| `PAYMENT_INFO` | `Хаан банк 5000123456 (Бат)` | Shown to customers who haven't paid. Use `\n` for a new line. |
+| `PAYMENT_INFO` | `Хаан банк 5023481646 (Шинэнбаяр)` | Shown to customers who haven't paid. Use `\n` for a new line. |
 | `ADMIN_EMAILS` | `you@mail.mn` | Who can log in to the admin page with a password (needs Supabase) |
 
 The news sources are fetched once for everyone, and each user is checked against their own list. ESPN player feeds are fetched for up to 200 different players across all users.

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import * as core from "../netlify/lib/core.mjs";
 
 const env = { TELEGRAM_BOT_TOKEN: "T", TELEGRAM_CHAT_ID: "42", PLAYERS: "Nikola Jokic", FOLLOWS: "",
-              DISABLE_SOURCES: "espn_news,bluesky", PAYMENT_INFO: "Хаан банк 5000123456 (Бат)", TRIAL_DAYS: "0" };
+              DISABLE_SOURCES: "espn_news,bluesky", PAYMENT_INFO: "Хаан банк 5023481646 (Шинэнбаяр)", TRIAL_DAYS: "0" };
 const quiet = { log() {}, warn() {}, error() {} };
 const memStore = () => { const m = new Map(); return { m,
   get: async (k) => (m.has(k) ? JSON.parse(m.get(k)) : null), setJSON: async (k, v) => m.set(k, JSON.stringify(v)) }; };
@@ -32,7 +32,7 @@ function world(e = env) {
 test("customer asks, gets payment info; owner told once; commands closed until approved", async () => {
   const w = world();
   assert.equal(await w.msg(7, "/start"), "pending");
-  assert.match(w.to(7)[0], /Багцууд:\n• 10 хүртэл тоглогч – 50,000₮\n• Хязгааргүй тоглогч – 150,000₮\n\nХаан банк 5000123456 \(Бат\)\nГүйлгээний утга: 7/);
+  assert.match(w.to(7)[0], /Багцууд:\n• 10 хүртэл тоглогч – 50,000₮\n• Хязгааргүй тоглогч – 150,000₮\n\nХаан банк 5023481646 \(Шинэнбаяр\)\nГүйлгээний утга: 7/);
   assert.match(w.to(42)[0], /🆕 Шинэ хүсэлт: Bat @bat99\nID: 7\n\nТөлбөр орсны дараа: \/approve 7/);
   assert.equal(await w.msg(7, "/add LeBron James"), "pending");
   assert.equal(w.to(42).length, 1, "owner not notified twice");
